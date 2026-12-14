@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201229-F97B-InfiniteSidonSequenceLogarithmicGrowthObstruction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b",
+      "source": {
+        "revision": "96e9bfb33d0f12ea2948603669dbb4d69531d675",
+        "path": "README.md",
+        "sha256": "e407e5b9bd57069cb6a51a51fbe599b39129d6946ca3389710cc1641c38360f4",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). Equation (5) and the sentence beginning “Perhaps in (5)”.",
+        "prior_credit": "Paul Erdős asks whether the positive lower bound he states in equation (5) can be strengthened to divergence. O’Bryant’s Corollary 2 provides a positive lower bound for sets with bounded difference multiplicity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must every infinite $B_2$ sequence in the printed sense satisfy\n$$\n\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty?\n$$",
+          "title": "Erdős’s logarithmic growth obstruction for every infinite Sidon sequence",
+          "value": "The fixed proposition makes divergence along arbitrarily large indices independently testable."
+        },
+        "zh": {
+          "statement": "由原刊定义的每条无限 $B_2$ 序列都必然满足下式吗？\n$$\n\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty\n$$",
+          "title": "Erdős 关于无限 Sidon 序列的对数增长障碍",
+          "value": "固定可独立证明或否证的命题，检验比值能否在任意大的下标上超过任何常数。"
+        }
+      }
+    }
+  }
 }
