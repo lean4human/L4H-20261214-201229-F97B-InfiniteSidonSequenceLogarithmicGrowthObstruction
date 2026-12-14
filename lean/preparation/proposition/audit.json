@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "有限序列没有完整的自然数下标域，含重复项的总函数则在严格递增条件处被排除。",
+      "clause": "all-infinite-sequences",
+      "conclusion": "每条合格序列分别满足内层的阈值条件。一个合格反例足以否定这个全称命题。",
+      "definitions": "总函数的每个自然数下标都有一项，严格递增使这些项互异，从而给出无限个值。",
+      "dependencies": "该量词依赖本文件的 ErdosSidonDistinctSums 定义及 Mathlib 的严格单调概念。",
+      "hypotheses": "ErdosSidonDistinctSums 将正起点、严格递增和短和互异合在同一个序列前提中。",
+      "nonvacuity": "从首项一开始的二的幂序列满足全部前提，其有限二进制展开可区分各个短和。",
+      "quantifiers": "外层量词遍历每个从自然数到自然数的函数，满足原刊假设的每条无限序列都在范围内。",
+      "scope_and_credit": "原刊以一般的 B₂ 序列表述式（5），紧接的 Perhaps 句沿用同一量词。加强问归 Paul Erdős。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项可以恰好为一。零不能作为首项，严格递增也排除重复值和有限周期。",
+      "clause": "positive-strict-enumeration",
+      "conclusion": "这两个条件固定正整数的递增枚举，也保证不同下标的单项和互不相等。",
+      "definitions": "Lean 的 a 0 代表印刷的 a₁，第 k 个印刷项由 a (k - 1) 表示。",
+      "dependencies": "这里用到自然数的次序和 StrictMono，实数强制转换出现在最终的不等式中。",
+      "hypotheses": "函数值属于自然数，首项大于零，再用严格递增得到每项至少为一。",
+      "nonvacuity": "对自然数 n 取 2 的 n 次幂即可得到以一开头的严格递增正整数序列。",
+      "quantifiers": "StrictMono 对每对严格有序的自然数下标给出严格有序的项，正性从首项传递到其后各项。",
+      "scope_and_credit": "原刊第 98 页首段从一或更大的首项开始排序。零基下标是冻结目标的表示选择。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两组允许共享一个下标。交换同组的两项经排序回到同一选择，单项重复没有进入这一分支。",
+      "clause": "distinct-two-term-sums",
+      "conclusion": "Lean 中的等和蕴含两个下标分别相同，正是两项短和对下标集合的单射性。",
+      "definitions": "严格定向使一个无序二元选择恰好表示一次，与原刊每个系数只能取零或一相对应。",
+      "dependencies": "该条使用自然数加法与严格次序，并与单项互异和跨长度互异共同实现原刊定义。",
+      "hypotheses": "两组内部不同项的和若相等，必须逐个相等地下标定位到同一个选择。",
+      "nonvacuity": "两个不同二的幂之和恰有两个不同二进制置位，置位位置唯一确定这两个下标。",
+      "quantifiers": "任取两组有序下标对，并分别要求左下标小于右下标，覆盖所有两个不同项的选择。",
+      "scope_and_credit": "归于 Erdős 记载的 Sidon 定义。原刊的系数条件允许不同项的和，现代可重复加数的条件另属后续引文。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第三个下标可以等于两项中的一个。正性保证加入另一个项后和值严格增大。",
+      "clause": "pair-single-separation",
+      "conclusion": "Lean 直接断言两项短和与每个单项不同，完整表达原刊跨长度的互异要求。",
+      "definitions": "一个单项选择只置一个系数为一，两项选择置两个系数为一。原刊要求两种选择给出不同的值。",
+      "dependencies": "该条件写成 ℕ 的加法与不等式，是 ErdosSidonDistinctSums 中独立的显式合取项。",
+      "hypotheses": "i 小于 j 保证选的是不同项。单项 i 或 j 自身也在第三个下标的量词内。",
+      "nonvacuity": "二的幂序列的单项只有一个二进制置位，任意两个不同项之和有两个置位。",
+      "quantifiers": "每个由 i 小于 j 指定的两项和都同每个单项 a k 比较，单项下标 k 任意。",
+      "scope_and_credit": "这一跨长度条件来自印刷第 98 页的 r 或更少项。只核对长度为二的和会漏掉此条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项等于一时空和零仍与单项及两项和分开，空选择自身没有第二种下标表示。",
+      "clause": "empty-sum",
+      "conclusion": "即使冻结原稿用 if included 说明空和，加入该选择后可接受的序列范围仍完全相同。",
+      "definitions": "零是空和的值。正起点和严格递增保证单项为正，自然数加法保证两项和为正。",
+      "dependencies": "这一步使用自然数次序、加法保持正性和 StrictMono，无需额外集合或空和公理。",
+      "hypotheses": "两个显式短和比较条件处理非空选择，正性已经蕴含全部涉及空选择的互异条件。",
+      "nonvacuity": "二的幂例子在空、单、双三种长度上分别具有零、一、两个二进制置位。",
+      "quantifiers": "原刊允许全部系数为零，空选择恰有一个。任意非空的一项或两项选择的和都须与它不同。",
+      "scope_and_credit": "原刊的全零系数已经覆盖空和。冻结目标以正性落实其互异要求，归属继续沿用同页定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对负的整数门槛取自然数门槛零即可。零和负的实数阈值由正比值自动超过。",
+      "clause": "cofinal-thresholds",
+      "conclusion": "这个条件允许 k 依赖 M 和 K。否证给出一条合格序列及一个尾段上界，足以回答原问。",
+      "definitions": "任意尾段都有超过任意有限实数的项，等价于扩展实数意义下的上极限等于正无穷。",
+      "dependencies": "由 Mathlib 的实数自然对数和正量乘除同向的性质，把 Lean 不等式还原为严格比值条件。",
+      "hypotheses": "用于除法的因子是 k 的平方与自然对数的积。k 大于一确保这个因子严格为正。",
+      "nonvacuity": "对每个自然数 K，max(K + 1, 2) 给出一个可用下标。是否总能超过任意 M 正是待判定的部分。",
+      "quantifiers": "先给任意实数 M 和任意自然数门槛 K，再选同时大于 K 和一的 k，严格超过 M。",
+      "scope_and_credit": "Erdős 的 Perhaps 句问上极限能否为正无穷。这里的任意尾段条件容许比值在其余下标较小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 为零或一时对数分母不可用，1 < k 排除两端点。k 为二时 a (k - 1) 取到第二项。",
+      "clause": "logarithmic-normalization",
+      "conclusion": "左边的 M 乘以完整分母严格小于右边的第 k 项，与归一化值严格大于 M 等价。",
+      "definitions": "分数分子是第 k 项，完整分母是 k 的平方乘自然对数，KaTeX 的分数树也核实了这一分组。",
+      "dependencies": "Real.log、自然数幂指数和自然数到实数的显式转换给出了与中英分式相同的实数运算。",
+      "hypotheses": "k 大于一时自然对数和平方都为正，实数乘积可安全移到不等式左侧。",
+      "nonvacuity": "任意尾段均含 k 至少为二的下标，且此时分母非零，阈值命题直指可定义的实比值。",
+      "quantifiers": "中英文均令 k 趋向无穷，Lean 对所有 M 和所有 K 寻找更大的见证下标以表达同一上极限。",
+      "scope_and_credit": "正下界归原刊式（5），正无穷归其后一句。O’Bryant 第一篇的推论 2 提供独立的有限正下界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "672ca683d1eff07cafe9df07f247f938d6a971539c97da55e1eda5b235cf7f27",
+  "repository": "lean4human/L4H-20261214-201229-F97B-InfiniteSidonSequenceLogarithmicGrowthObstruction",
+  "reviewer_operation": "site-review-bQ2XzH62EypHjKckLpQiV3bUWNbjJCrPDwIJGMrlYvc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "页首定义覆盖正起点、严格递增、双项互异和双项对单项互异，全零系数对应空和。式（5）后的句子沿用该定义和同一归一化，将上极限加强为正无穷。逐条映射覆盖外层序列全称量词、全部短和条件、实数阈值任意性、下标的共尾性、下标换算及正分母。否定目标即存在满足同一原刊定义的无限序列，其归一化比值在某个尾段由有限实数压住。",
+  "source_digest": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d",
+  "target_id": "proposition"
+}

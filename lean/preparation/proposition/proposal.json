@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Must every infinite $B_2$ sequence in the printed sense satisfy",
+      "id": "all-infinite-sequences",
+      "lean_fragment": "  ∀ a : ℕ → ℕ, ErdosSidonDistinctSums a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence consists of positive integers with $1\\le a_1<a_2<\\cdots$.",
+      "id": "positive-strict-enumeration",
+      "lean_fragment": "  0 < a 0 ∧ StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sums $a_i+a_j$ with $i<j$ are pairwise distinct",
+      "id": "distinct-two-term-sums",
+      "lean_fragment": "    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "none equals a single term.",
+      "id": "pair-single-separation",
+      "lean_fragment": "    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty sum, if included, is zero.",
+      "id": "empty-sum",
+      "lean_fragment": "  0 < a 0 ∧ StrictMono a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality means that for every real $M$ and every integer threshold there is a larger $k$ for which the ratio exceeds $M$.",
+      "id": "cofinal-thresholds",
+      "lean_fragment": "    ∀ M : ℝ, ∀ K : ℕ, ∃ k : ℕ, K < k ∧ 1 < k ∧\n      M * (k : ℝ) ^ (2 : ℕ) * Real.log (k : ℝ) < (a (k - 1) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty",
+      "id": "logarithmic-normalization",
+      "lean_fragment": "    ∀ M : ℝ, ∀ K : ℕ, ∃ k : ℕ, K < k ∧ 1 < k ∧\n      M * (k : ℝ) ^ (2 : ℕ) * Real.log (k : ℝ) < (a (k - 1) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e72ad2f8e728b2a780380d797424997f32954d43",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the original question using an explicit short-sum hypothesis and a real threshold on every tail of the enumeration. A proof or a disproof of this proposition would settle that question for the printed definition.",
+      "credit": "Paul Erdős posed the strengthening in 1980 using the short-sum definition he attributes to S. Sidon. Kevin O’Bryant established a positive lower bound for bounded difference multiplicity and separately formulated a counting conjecture for modern generalized Sidon sets.",
+      "motivation": "Erdős obtained a positive upper-limit bound for the logarithmically normalized enumeration and asked whether the same ratio exceeds every real bound at arbitrarily large indices.",
+      "statement": "Must every infinite $B_2$ sequence in the printed sense satisfy\n$$\n\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty?\n$$",
+      "title": "Erdős’s logarithmic growth obstruction for every infinite Sidon sequence"
+    },
+    "zh": {
+      "contribution": "冻结目标明确规定短和互异，并把上极限为正无穷写成每段尾部都能超过任意实数阈值。证明或否证该命题可回答原刊定义下的这个子问。",
+      "credit": "Paul Erdős 在 1980 年提出该加强问，并将原刊短和定义归于 S. Sidon。Kevin O’Bryant 给出了差分重数有界时的有限正下界，并另就现代广义 Sidon 集提出计数猜想。",
+      "motivation": "Erdős 得到对数归一化比值的上极限为正，并追问能否在任意远的下标处超过任意给定的实数界。",
+      "statement": "由原刊定义的每条无限 $B_2$ 序列都必然满足下式吗？\n$$\n\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty\n$$",
+      "title": "Erdős 关于无限 Sidon 序列的对数增长障碍"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201229-F97B-InfiniteSidonSequenceLogarithmicGrowthObstruction",
+  "review_scope": {
+    "boundary_cases": "从 k 大于一可知自然对数正且分母非零。负的整数门槛由零门槛涵盖。空和为零，无法等于任何非空短和。",
+    "correspondence": {
+      "conclusion": "对任何实数阈值以及任意尾段，都存在归一化比值严格超过阈值的下标。这恰好给出上极限为正无穷。",
+      "correspondence": "第 k 个印刷项对应 a (k - 1)。从 k 至少为二得到完整分母严格为正，因此乘法式与中英两题面的分式要求等价。",
+      "definitions": "同页页首以系数取零或一、系数和至多 r 定义 Bᵣ。取 r 为二即得到不同项的双项和、单项和、空和三种选择。",
+      "hypotheses": "范围是每条由严格递增正整数组成、短和按选择互异的无限序列。单项互异和空和互异由正性及严格递增给出。",
+      "reviewer": "site-review-bQ2XzH62EypHjKckLpQiV3bUWNbjJCrPDwIJGMrlYvc",
+      "scope": "本命题只对应式（5）后的加强问。其后的式（6）提出另一个存在性问题。现代广义 Sidon 集的计数猜想另有独立的对象定义。",
+      "source_statement": "印刷第 98 页（PDF 第 10 页）的式（5）写出归一化比值的正上极限。随后的整句是 “Perhaps in (5) the lim sup is in fact infinity.”"
+    },
+    "dependencies": "语义核读依赖印刷第 98 页和冻结 Target.lean。清分母使用自然对数在 k 大于一时为正。KaTeX 用于双语公式渲染，正式目标验证由题仓 CI 执行。",
+    "domains": "a 的定义域和值域均为自然数。源序列从第一项起算，Lean 从零起算。阈值为任意实数，门槛和见证下标为自然数。",
+    "nonvacuity": "首项一的二的幂序列满足前提。二进制展开唯一，空、单项、双项分别有零、一、两个置位。一个例子仅说明序列前提可满足。",
+    "preparer": "site-publication-e72ad2f8e728b2a780380d797424997f32954d43",
+    "reviewer": "site-review-bQ2XzH62EypHjKckLpQiV3bUWNbjJCrPDwIJGMrlYvc",
+    "source_sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d",
+    "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 98 (PDF p. 10). Equation (5) and the sentence beginning “Perhaps in (5)”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős asks whether the positive lower bound he states in equation (5) can be strengthened to divergence. O’Bryant’s Corollary 2 provides a positive lower bound for sets with bounded difference multiplicity.",
+    "revision": "e72ad2f8e728b2a780380d797424997f32954d43",
+    "sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d"
+  },
+  "source_digest": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d",
+  "sources": {
+    "README.md": {
+      "sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The natural-number index 0 stands for the first term of the sequence.\ndef ErdosSidonDistinctSums (a : ℕ → ℕ) : Prop :=\n  0 < a 0 ∧ StrictMono a ∧\n    (∀ i j k l : ℕ, i < j → k < l →\n      a i + a j = a k + a l → i = k ∧ j = l) ∧\n    (∀ i j k : ℕ, i < j → a i + a j ≠ a k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ, ErdosSidonDistinctSums a →\n    ∀ M : ℝ, ∀ K : ℕ, ∃ k : ℕ, K < k ∧ 1 < k ∧\n      M * (k : ℝ) ^ (2 : ℕ) * Real.log (k : ℝ) < (a (k - 1) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b"
+  },
+  "target_id": "proposition"
+}
