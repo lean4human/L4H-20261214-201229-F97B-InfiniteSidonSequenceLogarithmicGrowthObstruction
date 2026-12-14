@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b",
-      "source": {
-        "revision": "e72ad2f8e728b2a780380d797424997f32954d43",
-        "path": "README.md",
-        "sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 98 (PDF p. 10). Equation (5) and the sentence beginning “Perhaps in (5)”.",
-        "prior_credit": "Paul Erdős asks whether the positive lower bound he states in equation (5) can be strengthened to divergence. O’Bryant’s Corollary 2 provides a positive lower bound for sets with bounded difference multiplicity."
-      },
       "reading": {
         "en": {
           "statement": "Must every infinite $B_2$ sequence in the printed sense satisfy\n$$\n\\limsup_{k\\to\\infty}\\frac{a_k}{k^2\\log k}=+\\infty?\n$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于无限 Sidon 序列的对数增长障碍",
           "value": "固定可独立证明或否证的命题，检验比值能否在任意大的下标上超过任何常数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "从 k 大于一可知自然对数正且分母非零。负的整数门槛由零门槛涵盖。空和为零，无法等于任何非空短和。",
+        "correspondence": {
+          "conclusion": "对任何实数阈值以及任意尾段，都存在归一化比值严格超过阈值的下标。这恰好给出上极限为正无穷。",
+          "correspondence": "第 k 个印刷项对应 a (k - 1)。从 k 至少为二得到完整分母严格为正，因此乘法式与中英两题面的分式要求等价。",
+          "definitions": "同页页首以系数取零或一、系数和至多 r 定义 Bᵣ。取 r 为二即得到不同项的双项和、单项和、空和三种选择。",
+          "hypotheses": "范围是每条由严格递增正整数组成、短和按选择互异的无限序列。单项互异和空和互异由正性及严格递增给出。",
+          "reviewer": "site-review-bQ2XzH62EypHjKckLpQiV3bUWNbjJCrPDwIJGMrlYvc",
+          "scope": "本命题只对应式（5）后的加强问。其后的式（6）提出另一个存在性问题。现代广义 Sidon 集的计数猜想另有独立的对象定义。",
+          "source_statement": "印刷第 98 页（PDF 第 10 页）的式（5）写出归一化比值的正上极限。随后的整句是 “Perhaps in (5) the lim sup is in fact infinity.”"
+        },
+        "dependencies": "语义核读依赖印刷第 98 页和冻结 Target.lean。清分母使用自然对数在 k 大于一时为正。KaTeX 用于双语公式渲染，正式目标验证由题仓 CI 执行。",
+        "domains": "a 的定义域和值域均为自然数。源序列从第一项起算，Lean 从零起算。阈值为任意实数，门槛和见证下标为自然数。",
+        "evidence": {
+          "audit_sha256": "841278883f3e7676e3f6d9a638d22a1464604d4e449bdbcfa1c4ea98f2e57415",
+          "owner_pull_request": 1,
+          "proposal_sha256": "672ca683d1eff07cafe9df07f247f938d6a971539c97da55e1eda5b235cf7f27"
+        },
+        "nonvacuity": "首项一的二的幂序列满足前提。二进制展开唯一，空、单项、双项分别有零、一、两个置位。一个例子仅说明序列前提可满足。",
+        "preparer": "site-publication-e72ad2f8e728b2a780380d797424997f32954d43",
+        "reviewer": "site-review-bQ2XzH62EypHjKckLpQiV3bUWNbjJCrPDwIJGMrlYvc",
+        "source_sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d",
+        "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 98 (PDF p. 10). Equation (5) and the sentence beginning “Perhaps in (5)”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős asks whether the positive lower bound he states in equation (5) can be strengthened to divergence. O’Bryant’s Corollary 2 provides a positive lower bound for sets with bounded difference multiplicity.",
+        "revision": "e72ad2f8e728b2a780380d797424997f32954d43",
+        "sha256": "60778a1bba8266f0941a7620f052118020db49023d6c0cd56700cf8864fe370d"
+      },
+      "state": "ready",
+      "target_digest": "8cd0de5eae2e8b6e66a8f3d25037c8b0fccdce0c4fac96406c413028737ce50b"
     }
   }
 }
